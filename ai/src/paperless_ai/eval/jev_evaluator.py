@@ -22,6 +22,8 @@ class JevMetadataEvaluation:
     title_confidence: float
     summary_confidence: float
     model: str | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
 
     @property
     def aggregate_score(self) -> float:
@@ -178,6 +180,7 @@ class JevMetadataEvaluator:
             )
 
             answers = response.nouls
+            usage = getattr(response, "usage", None)
             evaluation = JevMetadataEvaluation(
                 date_score=float(answers["date"].noul),
                 correspondent_score=float(answers["correspondent"].noul),
@@ -188,6 +191,8 @@ class JevMetadataEvaluator:
                 title_confidence=_confidence(answers["title"]),
                 summary_confidence=_confidence(answers["summary"]),
                 model=getattr(response, "model", self.model),
+                input_tokens=getattr(usage, "input_tokens", None),
+                output_tokens=getattr(usage, "output_tokens", None),
             )
             set_span_attributes(
                 span,

@@ -213,11 +213,11 @@ async def run_scientific_evaluation(config: AgentConfig, split: str = "test") ->
 
     reset_for_experiments = {
         "name": None,
-        "metadata_model": "gemini/gemini-2.5-flash",
-        "chat_model": "gemini/gemini-2.5-flash",
+        "metadata_model": "google/gemini-4-hydrogen",
+        "chat_model": "google/gemini-4-hydrogen",
         "metadata_endpoint": None,
         "chat_endpoint": None,
-        "metadata_reasoning_effort": "minimal",
+        "metadata_reasoning_effort": "low",
         "metadata_response_format": "auto",
         "metadata_temperature": None,
     }

@@ -2,8 +2,8 @@
 """Minimal reproduction script for metadata extraction via OpenAI-compatible inference.
 
 Usage:
-    python repro_metadata.py --api-key AIza...
-    python repro_metadata.py --api-key AIza... --model gemini/gemini-2.5-flash
+    python repro_metadata.py --api-key sk-or-...
+    python repro_metadata.py --api-key sk-or-... --model google/gemini-4-hydrogen
 """
 
 import argparse
@@ -123,13 +123,13 @@ class ExtractedMetadata(BaseModel):
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--api-key", default=os.environ.get("GOOGLE_API_KEY"))
-    parser.add_argument("--model", default="gemini/gemini-3.1-flash-lite")
+    parser.add_argument("--api-key", default=os.environ.get("OPENROUTER_API_KEY"))
+    parser.add_argument("--model", default="google/gemini-4-hydrogen")
     parser.add_argument("--max-tokens", type=int, default=1000)
     parser.add_argument("--reasoning-effort", default=None)
     args = parser.parse_args()
     if not args.api_key:
-        parser.error("--api-key is required or set GOOGLE_API_KEY")
+        parser.error("--api-key is required or set OPENROUTER_API_KEY")
     return args
 
 

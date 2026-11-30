@@ -228,7 +228,7 @@ services:
       - INFERENCE_OCR_TIMEOUT=${INFERENCE_OCR_TIMEOUT:-600}
 
       # Metadata extraction model — text-only, called once per document.
-      #   ollama/llama3.2   openai/Meta-Llama-3.1-8B-Instruct   gemini/gemini-2.5-flash
+      #   ollama/llama3.2   openai/Meta-Llama-3.1-8B-Instruct   google/gemini-4-hydrogen
       - INFERENCE_METADATA_MODEL
 
       # Chat model — used by the conversational copilot and tool planner.

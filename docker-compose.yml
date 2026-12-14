@@ -42,8 +42,7 @@ services:
       file: ../compose-security-baseline/hardening.yml
       service: hardened-xxlarge
     user: "1000:1000"
-    image: paperless-nano:import-alerts-080d278ee
-    pull_policy: never
+    image: ghcr.io/enucatl/paperless-nano@sha256:e8dad48009236cd94f1607da88cf60157637e58f2148f7c8cea2eec12544dcf1
     cpu_shares: 256
     read_only: false
     tmpfs:
@@ -98,7 +97,6 @@ services:
       - PAPERLESS_REDIS=redis://broker:6379
       - PAPERLESS_DBHOST=db
       - PAPERLESS_URL=https://paperless.${DOCKER_DOMAIN}
-      - PAPERLESS_ALLOWED_HOSTS=127.0.0.1
       - PAPERLESS_ENABLE_HTTP_REMOTE_USER=true
       - PAPERLESS_LOGOUT_REDIRECT_URL=https://authelia.${DOCKER_DOMAIN}/logout
       - PAPERLESS_EMAIL_CERTIFICATE_LOCATION=/etc/ssl/certs/ca-certificates.crt

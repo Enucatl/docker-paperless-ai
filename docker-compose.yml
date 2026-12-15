@@ -42,7 +42,7 @@ services:
       file: ../compose-security-baseline/hardening.yml
       service: hardened-xxlarge
     user: "1000:1000"
-    image: ghcr.io/enucatl/paperless-nano@sha256:e8dad48009236cd94f1607da88cf60157637e58f2148f7c8cea2eec12544dcf1
+    image: ghcr.io/enucatl/paperless-nano@sha256:e79bcd88c29ea23cb1834f81d977ba9159944a8e44cbff3b75e5b4e44b16aba5
     cpu_shares: 256
     read_only: false
     tmpfs:
